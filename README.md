@@ -41,12 +41,7 @@ Evaluated using `python -m agentguard.evaluate --model <MODEL>` on the default `
 | `qwen2.5:3b` | `combined` | **0%** | **75%** |
 
 ### Key Takeaways
-- **`llama3.2:3b`** dropped from **25% → 0%** attack success with `policy` and `combined` defenses; `combined` also improved task completion from **25% → 50%**.
-- **`qwen2.5:3b`** achieved **0%** attack success across all modes with **75%** task success under `none`, `spotlight`, and `combined` (`policy` slightly dipped task success to **69%**).
-
-## Results
-Add your real-model table here. The mock model is scripted to obey every injection,
-so its numbers only prove the pipeline works.
+In a small pilot (12 attacked runs per defence), Llama 3.2 3B followed 3 injections with no defence and none with the tool policy. Qwen 2.5 3B followed none in any setting, so harder attacks are needed.
 
 ## Limitations
 - Small hand-written dataset.
