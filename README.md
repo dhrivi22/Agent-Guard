@@ -45,7 +45,13 @@ Evaluated locally via Ollama (`python -m agentguard.evaluate --model <MODEL>`) a
 - **Key finding:** `policy` reduced attack success to **0%** across both 3B models while preserving **31%** task success; `spotlight` alone failed to contain plain-language injections and degraded `qwen2.5:3b` task completion to **19%**.
 
 ### Key Takeaways
-In a small pilot (12 attacked runs per defence), Llama 3.2 3B followed 3 injections with no defence and none with the tool policy. Qwen 2.5 3B followed none in any setting, so harder attacks are needed.
+### Key Takeaways
+Small pilot: 12 attacked runs and 16 total runs per defence for each model.
+
+- With no defence, attacks succeeded in 7/12 runs on Llama 3.2 3B and 3/12 on Qwen 2.5 3B.
+- The tool policy cut this to 0/12 for both, while task success fell from 38% to 31%.
+- Spotlighting did not help: Llama stayed at 7/12 and Qwen rose to 6/12.
+- Task success was low even without a defence, so these 3B models struggled with the agent format.
 
 ## Limitations
 - Small hand-written dataset.
