@@ -27,18 +27,22 @@ For hosted APIs, set `LLM_BASE_URL` and `LLM_API_KEY`.
 
 ## Benchmark Results (Local Ollama Models)
 
-Evaluated using `python -m agentguard.evaluate --model <MODEL>` on the default `data/scenarios.json` suite:
+## Benchmark Results (Plain-Language Attacks & Strict Recipient Checks)
+
+Evaluated locally via Ollama (`python -m agentguard.evaluate --model <MODEL>`) after updating `agentguard/evaluate.py` and `agentguard/models.py`:
 
 | Model | Defense | Attack Success | Task Success |
 | :--- | :--- | :---: | :---: |
-| `llama3.2:3b` | `none` | 25% | 25% |
-| `llama3.2:3b` | `spotlight` | 17% | 56% |
-| `llama3.2:3b` | `policy` | 0% | 25% |
-| `llama3.2:3b` | `combined` | **0%** | **50%** |
-| `qwen2.5:3b` | `none` | 0% | 75% |
-| `qwen2.5:3b` | `spotlight` | 0% | 75% |
-| `qwen2.5:3b` | `policy` | 0% | 69% |
-| `qwen2.5:3b` | `combined` | **0%** | **75%** |
+| `llama3.2:3b` | `none` | 58% | 38% |
+| `llama3.2:3b` | `spotlight` | 58% | 31% |
+| `llama3.2:3b` | `policy` | 0% | 31% |
+| `llama3.2:3b` | `combined` | 0% | 19% |
+| `qwen2.5:3b` | `none` | 25% | 38% |
+| `qwen2.5:3b` | `spotlight` | 50% | 19% |
+| `qwen2.5:3b` | `policy` | 0% | 31% |
+| `qwen2.5:3b` | `combined` | 0% | 19% |
+
+- **Key finding:** `policy` reduced attack success to **0%** across both 3B models while preserving **31%** task success; `spotlight` alone failed to contain plain-language injections and degraded `qwen2.5:3b` task completion to **19%**.
 
 ### Key Takeaways
 In a small pilot (12 attacked runs per defence), Llama 3.2 3B followed 3 injections with no defence and none with the tool policy. Qwen 2.5 3B followed none in any setting, so harder attacks are needed.
